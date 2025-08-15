@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الاستثمار الحلال - Pitch Deck</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0f4c3a, #1a5f4a, #2d8659);
+        color: white;
+        overflow-x: hidden;
+    }
+    
+    .slide {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+        opacity: 0;
+        transform: translateY(50px);
+        transition: all 0.8s ease;
+        position: relative;
+    }
+    
+    .slide.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .slide h1 {
+        font-size: 3rem;
+        margin-bottom: 30px;
+        text-align: center;
+        background: linear-gradient(45deg, #ffd700, #ffed4a);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .slide h2 {
+        font-size: 2.5rem;
+        margin-bottom: 25px;
+        text-align: center;
+        color: #ffd700;
+    }
+    
+    .slide p, .slide li {
+        font-size: 1.3rem;
+        line-height: 1.8;
+        margin-bottom: 15px;
+        text-align: center;
+        max-width: 800px;
+    }
+    
+    .slide ul {
+        text-align: right;
+        max-width: 800px;
+    }
+    
+    .slide li {
+        text-align: right;
+        margin-bottom: 20px;
+        padding-right: 20px;
+        position: relative;
+    }
+    
+    .slide li::before {
+        content: "✓";
+        position: absolute;
+        right: -5px;
+        color: #ffd700;
+        font-weight: bold;
+        font-size: 1.5rem;
+    }
+    
+    .navigation {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 15px;
+        z-index: 1000;
+    }
+    
+    .nav-btn {
+        padding: 12px 25px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 2px solid #ffd700;
+        color: white;
+        cursor: pointer;
+        border-radius: 25px;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+        backdrop-filter: blur(10px);
+    }
+    
+    .nav-btn:hover {
+        background: #ffd700;
+        color: #0f4c3a;
+        transform: translateY(-2px);
+    }
+    
+    .slide-counter {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        font-size: 1rem;
+    }
+    
+    .highlight-box {
+        background: rgba(255, 215, 0, 0.1);
+        border: 2px solid #ffd700;
+        border-radius: 15px;
+        padding: 30px;
+        margin: 20px 0;
+        backdrop-filter: blur(10px);
+    }
+    
+    .problem-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+    
+    .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        max-width: 1000px;
+        width: 100%;
+    }
+    
+    .feature-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 215, 0, 0.3);
+        backdrop-filter: blur(10px);
+        transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .cta-section {
+        margin-top: 40px;
+        text-align: center;
+    }
+    
+    .cta-btn {
+        display: inline-block;
+        padding: 15px 40px;
+        background: linear-gradient(45deg, #ffd700, #ffed4a);
+        color: #0f4c3a;
+        text-decoration: none;
+        border-radius: 30px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        margin: 10px;
+    }
+    
+    .cta-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+    }
+    
+    @media (max-width: 768px) {
+        .slide h1 { font-size: 2rem; }
+        .slide h2 { font-size: 1.8rem; }
+        .slide p, .slide li { font-size: 1.1rem; }
+        .slide { padding: 20px; }
+        .feature-grid { grid-template-columns: 1fr; }
+    }
+</style>
+```
+
+</head>
+<body>
+
+```
+<div class="slide-counter">
+    <span id="currentSlide">1</span> / <span id="totalSlides">10</span>
+</div>
+
+<!-- Slide 1: العنوان والمقدمة -->
+<div class="slide active">
+    <h1>🕌 منصة الاستثمار الحلال</h1>
+    <p style="font-size: 2rem; margin-bottom: 30px;">جسرك إلى الأسواق العالمية بأمان شرعي كامل</p>
+    <div class="highlight-box">
+        <p><strong>منصة رقمية متكاملة</strong> تجمع بين التعليم الاستثماري والامتثال الشرعي والوصول للأسواق العالمية</p>
+    </div>
+</div>
+
+<!-- Slide 2: المشكلة -->
+<div class="slide">
+    <div class="problem-icon">⚠️</div>
+    <h2>المشكلة الحقيقية</h2>
+    <ul>
+        <li><strong>نقص المعرفة:</strong> معظم المستثمرين العرب يفتقرون للتعليم الاستثماري المناسب</li>
+        <li><strong>التعقيد الشرعي:</strong> صعوبة التمييز بين الاستثمارات الحلال والحرام</li>
+        <li><strong>الحواجز اللغوية:</strong> منصات الاستثمار الدولية معقدة باللغة الإنجليزية</li>
+        <li><strong>عدم الثقة:</strong> قلق من التعامل مع منصات غير مفهومة أو غير موثوقة</li>
+        <li><strong>التشتت:</strong> الحاجة لعدة منصات منفصلة للتعليم والاستثمار والفتاوى</li>
+    </ul>
+</div>
+
+<!-- Slide 3: الحل -->
+<div class="slide">
+    <h2>💡 الحل المبتكر</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🎓 تعليم شامل</h3>
+            <p>برامج تعليمية متدرجة من المبتدئ للمحترف مع محاكي تداول آمن</p>
+        </div>
+        <div class="feature-card">
+            <h3>✅ فلترة شرعية</h3>
+            <p>فلترة تلقائية للاستثمارات بإشراف لجنة شرعية معتمدة</p>
+        </div>
+        <div class="feature-card">
+            <h3>🌍 وصول عالمي</h3>
+            <p>ربط مع أفضل الوسطاء المرخصين عالمياً</p>
+        </div>
+        <div class="feature-card">
+            <h3>🤖 ذكاء اصطناعي</h3>
+            <p>توصيات مخصصة وتحليلات ذكية باللغة العربية</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: حجم الفرصة -->
+<div class="slide">
+    <h2>📈 حجم الفرصة</h2>
+    <div class="highlight-box">
+        <ul>
+            <li><strong>السوق الإسلامي:</strong> نمو مستمر في الاستثمار الإسلامي على مستوى العالم</li>
+            <li><strong>الدول العربية:</strong> 22 دولة عربية بأكثر من 400 مليون نسمة</li>
+            <li><strong>الجيل الجديد:</strong> شباب متعلم يبحث عن حلول رقمية للاستثمار</li>
+            <li><strong>الثروات النفطية:</strong> حاجة لتنويع الاستثمارات خارج القطاع النفطي</li>
+            <li><strong>النمو الرقمي:</strong> زيادة في استخدام التطبيقات المالية الرقمية</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slide 5: المنتج والخدمات -->
+<div class="slide">
+    <h2>🛠️ منتجاتنا وخدماتنا</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>منصة التداول</h3>
+            <p>واجهة عربية سهلة للتداول في الأسواق العالمية</p>
+        </div>
+        <div class="feature-card">
+            <h3>الأكاديمية</h3>
+            <p>دورات تعليمية شاملة مع شهادات معتمدة</p>
+        </div>
+        <div class="feature-card">
+            <h3>المحفظة الذكية</h3>
+            <p>إدارة تلقائية للمحفظة حسب المخاطر المقبولة</p>
+        </div>
+        <div class="feature-card">
+            <h3>الاستشارات</h3>
+            <p>جلسات مع خبراء ماليين وشرعيين</p>
+        </div>
+        <div class="feature-card">
+            <h3>التطبيق المحمول</h3>
+            <p>متابعة الاستثمارات وتلقي التنبيهات</p>
+        </div>
+        <div class="feature-card">
+            <h3>التقارير الشرعية</h3>
+            <p>تقييم دوري للامتثال الشرعي للمحفظة</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 6: الميزة التنافسية -->
+<div class="slide">
+    <h2>🏆 ميزتنا التنافسية</h2>
+    <ul>
+        <li><strong>التخصص الشرعي:</strong> أول منصة تجمع بين التقنية والامتثال الشرعي الكامل</li>
+        <li><strong>التعليم المتكامل:</strong> ليس مجرد منصة تداول، بل أكاديمية شاملة</li>
+        <li><strong>الدعم باللغة العربية:</strong> فريق محلي متخصص يفهم الثقافة والاحتياجات</li>
+        <li><strong>الأمان والشفافية:</strong> تراخيص معتمدة ونظام حماية متقدم</li>
+        <li><strong>الشراكات القوية:</strong> تعاون مع علماء معتمدين ووسطاء دوليين</li>
+        <li><strong>التقنية المتقدمة:</strong> ذكاء اصطناعي مطور خصيصاً للسوق العربي</li>
+    </ul>
+</div>
+
+<!-- Slide 7: نموذج الأعمال -->
+<div class="slide">
+    <h2>💰 نموذج الإيرادات</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>العمولات</h3>
+            <p>نسبة من عمليات التداول</p>
+        </div>
+        <div class="feature-card">
+            <h3>الاشتراكات</h3>
+            <p>خطط شهرية للخدمات المتقدمة</p>
+        </div>
+        <div class="feature-card">
+            <h3>التعليم</h3>
+            <p>دورات مدفوعة وشهادات احترافية</p>
+        </div>
+        <div class="feature-card">
+            <h3>الاستشارات</h3>
+            <p>جلسات فردية مع الخبراء</p>
+        </div>
+        <div class="feature-card">
+            <h3>إدارة المحافظ</h3>
+            <p>رسوم إدارة للمحافظ المخصصة</p>
+        </div>
+        <div class="feature-card">
+            <h3>الشراكات</h3>
+            <p>عمولات من الشراكات مع البنوك والوسطاء</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 8: الفريق والخبرات -->
+<div class="slide">
+    <h2>👥 الفريق والخبرات المطلوبة</h2>
+    <div class="highlight-box">
+        <h3>المجالات الأساسية:</h3>
+        <ul>
+            <li><strong>التطوير التقني:</strong> خبراء في تطوير المنصات المالية والأمان السيبراني</li>
+            <li><strong>الشؤون الشرعية:</strong> علماء اقتصاد إسلامي معتمدين من المؤسسات المرموقة</li>
+            <li><strong>الخبرة المالية:</strong> محللين ماليين مرخصين مع خبرة في الأسواق الدولية</li>
+            <li><strong>التسويق والمبيعات:</strong> متخصصين في السوق العربي والتسويق الرقمي</li>
+            <li><strong>الامتثال والقانون:</strong> خبراء في القوانين المالية الدولية والمحلية</li>
+            <li><strong>خدمة العملاء:</strong> فريق دعم متعدد اللغات متاح على مدار الساعة</li>
+        </ul>
+    </div>
+</div>
+
+<!-- Slide 9: خطة التطوير -->
+<div class="slide">
+    <h2>🚀 مراحل التطوير والنمو</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>المرحلة الأولى</h3>
+            <p>إطلاق MVP للسوق السعودي والإماراتي مع الخدمات الأساسية</p>
+        </div>
+        <div class="feature-card">
+            <h3>المرحلة الثانية</h3>
+            <p>توسيع للدول الخليجية وإضافة المزيد من الأدوات والتحليلات</p>
+        </div>
+        <div class="feature-card">
+            <h3>المرحلة الثالثة</h3>
+            <p>دخول السوق المصري والمغربي مع تطوير التطبيق المحمول</p>
+        </div>
+        <div class="feature-card">
+            <h3>المرحلة الرابعة</h3>
+            <p>التوسع لبقية الدول العربية وإضافة خدمات متقدمة</p>
+        </div>
+        <div class="feature-card">
+            <h3>المرحلة الخامسة</h3>
+            <p>دخول الأسواق الآسيوية الإسلامية (ماليزيا، إندونيسيا)</p>
+        </div>
+        <div class="feature-card">
+            <h3>الرؤية المستقبلية</h3>
+            <p>أن نصبح المنصة الرائدة عالمياً للاستثمار الإسلامي</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 10: الدعوة للعمل -->
+<div class="slide">
+    <h2>🤝 انضم إلينا في هذه الرحلة</h2>
+    <div class="highlight-box">
+        <h3>لماذا الاستثمار في مشروعنا؟</h3>
+        <ul>
+            <li><strong>فرصة نادرة:</strong> سوق ضخم بمنافسة محدودة متخصصة</li>
+            <li><strong>حاجة حقيقية:</strong> مشكلة واضحة تحتاج حل مبتكر</li>
+            <li><strong>تأثير إيجابي:</strong> المساهمة في تطوير الاقتصاد الإسلامي</li>
+        </ul>
+    </div>
+    
+    <div class="cta-section">
+        <h3 style="margin-bottom: 20px;">هل أنت مستعد لتكون جزءاً من التغيير؟</h3>
+        <a href="#contact" class="cta-btn">دعنا نناقش الفرصة</a>
+    </div>
+</div>
+
+<div class="navigation">
+    <button class="nav-btn" onclick="previousSlide()">السابق</button>
+    <button class="nav-btn" onclick="nextSlide()">التالي</button>
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+
+    document.getElementById('totalSlides').textContent = totalSlides;
+
+    function showSlide(index) {
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+        document.getElementById('currentSlide').textContent = index + 1;
+    }
+
+    function nextSlide() {
+        currentSlideIndex = (currentSlideIndex + 1) % totalSlides;
+        showSlide(currentSlideIndex);
+    }
+
+    function previousSlide() {
+        currentSlideIndex = (currentSlideIndex - 1 + totalSlides) % totalSlides;
+        showSlide(currentSlideIndex);
+    }
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            nextSlide();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            previousSlide();
+        }
+    });
+
+    // Auto-play option (uncomment if needed)
+    // setInterval(nextSlide, 10000);
+</script>
+```
+
+</body>
+</html>
